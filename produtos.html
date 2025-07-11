@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Preços - Coffee Lovers</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header>
+    <h1>Coffee Lovers</h1>
+    <p>Lista de Preços</p>
+  </header>
+
+  <main>
+    <ul id="precos">
+      <li><strong>Expresso</strong> — R$ 5,00</li>
+      <li><strong>Cappuccino</strong> — R$ 7,00</li>
+      <li><strong>Mocha</strong> — R$ 8,00</li>
+    </ul>
+
+    <div class="form">
+      <input type="text" id="produto" placeholder="Nome do produto" />
+      <input type="number" id="preco" placeholder="Preço (R$)" />
+      <button onclick="adicionarProduto()">Adicionar</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Coffee Lovers</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
