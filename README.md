@@ -71,4 +71,4 @@ As categorias ficam no começo do `produtos.js` (`CATEGORIAS`).
 
 ## 👨‍💻 Autor
 
-**Luiz Felipe** · [GitHub](https://github.com/Liipez) · [LinkedIn](https://www.linkedin.com/in/luiz-felipe-rodrigues-gusm%C3%A3o-5462b234b)
+**Luiz Felipe** · [GitHub](https://github.com/Liipez) · [LinkedIn](https://www.linkedin.com/in/luiz-felipe-rodrigues-gusmao)
