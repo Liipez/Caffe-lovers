@@ -41,7 +41,9 @@ Feito só com HTML, CSS e JavaScript puro, sem bibliotecas nem etapa de build.
 
 ## ▶️ Como ver
 
-Baixe o projeto e abra o `index.html` no navegador:
+🌐 **Online:** [liipez.github.io/Caffe-lovers](https://liipez.github.io/Caffe-lovers/)
+
+Ou baixe o projeto e abra o `index.html` no navegador:
 
 ```bash
 git clone https://github.com/Liipez/Caffe-lovers.git
