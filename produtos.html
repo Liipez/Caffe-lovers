@@ -3,31 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lista de Preços - Coffee Lovers</title>
-  <link rel="stylesheet" href="index.css" />
+  <title>Lista de Preços | Coffee Lovers</title>
+  <meta name="description" content="Confira os preços dos cafés da Coffee Lovers." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="produtos.css" />
 </head>
 <body>
-  <header>
-    <h1>Coffee Lovers</h1>
-    <p>Lista de Preços</p>
+  <nav>
+    <a class="logo" href="index.html">Coffee Lovers</a>
+    <ul>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="produtos.html" aria-current="page">Preços</a></li>
+      <li><a href="index.html#mapa">Localização</a></li>
+      <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </nav>
+
+  <header class="titulo">
+    <h1>Lista de Preços</h1>
+    <p>Do expresso ao mocha, tudo feito com grãos especiais.</p>
   </header>
 
   <main>
     <ul id="precos">
-      <li><strong>Expresso</strong> — R$ 5,00</li>
-      <li><strong>Cappuccino</strong> — R$ 7,00</li>
-      <li><strong>Mocha</strong> — R$ 8,00</li>
+      <li><span><strong>Expresso</strong></span> <span class="valor">R$ 5,00</span></li>
+      <li><span><strong>Cappuccino</strong></span> <span class="valor">R$ 7,00</span></li>
+      <li><span><strong>Mocha</strong></span> <span class="valor">R$ 8,00</span></li>
     </ul>
 
-    <div class="form">
-      <input type="text" id="produto" placeholder="Nome do produto" />
-      <input type="number" id="preco" placeholder="Preço (R$)" />
-      <button onclick="adicionarProduto()">Adicionar</button>
-    </div>
+    <form class="form" id="form-produto" novalidate>
+      <h2>Adicionar produto</h2>
+      <label for="produto">Nome do produto</label>
+      <input type="text" id="produto" placeholder="Ex.: Latte" maxlength="40" autocomplete="off" />
+      <label for="preco">Preço (R$)</label>
+      <input type="number" id="preco" placeholder="Ex.: 9.50" min="0" step="0.01" inputmode="decimal" />
+      <button type="submit">Adicionar</button>
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+    </form>
   </main>
 
   <footer>
     <p>© 2025 Coffee Lovers</p>
+    <div class="social">
+      <a href="index.html">Voltar ao início</a>
+    </div>
   </footer>
 
   <script src="script.js"></script>

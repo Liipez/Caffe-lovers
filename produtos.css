@@ -1,0 +1,97 @@
+/* Página de preços */
+
+.titulo {
+  background-color: var(--cafe);
+  color: white;
+  padding: 6rem 2rem 2rem;
+  text-align: center;
+}
+
+.titulo h1 { margin: 0 0 0.25rem; }
+.titulo p { margin: 0; }
+
+main {
+  padding: 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+ul#precos {
+  list-style-type: none;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+ul#precos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  margin: 0.5rem 0;
+  padding: 1rem;
+  border-left: 5px solid var(--cafe);
+  border-radius: 4px;
+}
+
+ul#precos li > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+ul#precos .valor {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: bold;
+  color: var(--cafe);
+}
+
+ul#precos .remover {
+  background: none;
+  border: none;
+  color: #a33;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  flex-shrink: 0;
+}
+
+.form {
+  margin-top: 2rem;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.form h2 { margin-top: 0; font-size: 1.2rem; }
+
+.form label {
+  display: block;
+  font-weight: 600;
+  margin: 0.8rem 0 0.3rem;
+}
+
+.form input {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #c9bba6;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form button {
+  background: var(--cafe);
+  color: white;
+  padding: 0.7rem 1.2rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.form button:hover { background: var(--cafe-escuro); }
+
+.mensagem { min-height: 1.3em; margin: 0.8rem 0 0; color: #a33; }
+.mensagem.ok { color: #2e7d32; }

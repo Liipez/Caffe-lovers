@@ -1,0 +1,104 @@
+/* Estilos compartilhados entre as páginas */
+:root {
+  --cafe: #6f4e37;
+  --cafe-escuro: #5a3c2c;
+  --creme: #f6f2eb;
+  --bege: #e1d7c6;
+  --texto: #3e3e3e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--creme);
+  color: var(--texto);
+}
+
+/* MENU FIXO */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--cafe);
+  padding: 1rem;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+nav .logo {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+nav ul li a:hover,
+nav ul li a[aria-current="page"] {
+  border-bottom-color: white;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f0b46a;
+  outline-offset: 2px;
+}
+
+/* BOTÃO */
+.btn {
+  background-color: var(--cafe);
+  color: white;
+  padding: 0.7rem 1.4rem;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--cafe-escuro);
+}
+
+/* RODAPÉ */
+footer {
+  background-color: var(--bege);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+.social {
+  margin-top: 1rem;
+}
+
+.social a {
+  margin: 0 0.5rem;
+  text-decoration: none;
+  font-weight: bold;
+  color: var(--cafe);
+}

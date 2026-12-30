@@ -1,0 +1,86 @@
+/* Página inicial */
+
+/* HERO */
+.hero {
+  background-image:
+    linear-gradient(rgba(30, 18, 10, 0.55), rgba(30, 18, 10, 0.55)),
+    url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  padding: 8rem 1rem 4rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin: 0 auto 1.5rem;
+  max-width: 600px;
+}
+
+/* SOBRE NÓS */
+main.info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+  scroll-margin-top: 80px;
+}
+
+main.info section {
+  flex: 1;
+  min-width: min(300px, 100%);
+}
+
+main.info img {
+  width: 80%;
+  max-width: 300px;
+  border-radius: 10px;
+  display: block;
+  margin: auto;
+}
+
+/* LOCALIZAÇÃO */
+.mapa {
+  padding: 2rem;
+  text-align: center;
+  scroll-margin-top: 80px;
+}
+
+.mapa iframe {
+  width: 100%;
+  max-width: 800px;
+  height: 300px;
+  border: none;
+  border-radius: 10px;
+}
+
+/* BOTÃO FLUTUANTE DO WHATSAPP */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  color: white;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  text-decoration: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+}
+
+.whatsapp:hover {
+  background-color: #20ba5a;
+}
