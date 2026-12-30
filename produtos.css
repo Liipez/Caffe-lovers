@@ -1,4 +1,13 @@
-/* Página de preços */
+/* Página de produtos (CRUD) */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 .titulo {
   background-color: var(--cafe);
@@ -11,87 +20,179 @@
 .titulo p { margin: 0; }
 
 main {
-  padding: 2rem;
-  max-width: 700px;
+  padding: 1.5rem 1rem;
+  max-width: 960px;
   margin: 0 auto;
 }
 
-ul#precos {
-  list-style-type: none;
-  padding: 0;
-  font-size: 1.2rem;
+/* RESUMO */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
-ul#precos li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
+.indicador {
   background: #fff;
-  margin: 0.5rem 0;
-  padding: 1rem;
-  border-left: 5px solid var(--cafe);
-  border-radius: 4px;
-}
-
-ul#precos li > span:first-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-ul#precos .valor {
-  margin-left: auto;
-  white-space: nowrap;
-  font-weight: bold;
-  color: var(--cafe);
-}
-
-ul#precos .remover {
-  background: none;
-  border: none;
-  color: #a33;
-  font-size: 1.3rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0.2rem 0.5rem;
-  flex-shrink: 0;
-}
-
-.form {
-  margin-top: 2rem;
-  background: #fff;
-  padding: 1.5rem;
   border-radius: 8px;
+  padding: 0.9rem;
+  text-align: center;
+  border-top: 4px solid var(--cafe);
 }
 
-.form h2 { margin-top: 0; font-size: 1.2rem; }
+.indicador strong { display: block; font-size: 1.8rem; color: var(--cafe); }
+.indicador span { font-size: 0.9rem; }
 
-.form label {
-  display: block;
-  font-weight: 600;
-  margin: 0.8rem 0 0.3rem;
+/* BARRA DE BUSCA */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
 }
 
-.form input {
+.barra .busca { flex: 1 1 220px; }
+.barra input,
+.barra select {
   width: 100%;
   padding: 0.6rem;
   border: 1px solid #c9bba6;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 1rem;
+  background: #fff;
 }
 
-.form button {
-  background: var(--cafe);
-  color: white;
-  padding: 0.7rem 1.2rem;
+.barra > label:not(.busca) { flex: 1 1 150px; max-width: 220px; }
+
+/* BOTÕES */
+button { font: inherit; cursor: pointer; }
+
+.primario,
+.secundario,
+.perigo,
+.perigo-suave {
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+}
+
+.primario { background: var(--cafe); color: white; font-weight: 600; }
+.primario:hover { background: var(--cafe-escuro); }
+.secundario { background: #fff; color: var(--cafe); border-color: var(--cafe); }
+.secundario:hover { background: var(--bege); }
+.perigo { background: #b3261e; color: white; font-weight: 600; }
+.perigo:hover { background: #8c1d18; }
+.perigo-suave { background: #fff; color: #b3261e; border-color: #b3261e; }
+.perigo-suave:hover { background: #fbeceb; }
+
+button.link {
+  background: none;
   border: none;
-  cursor: pointer;
-  border-radius: 4px;
-  margin-top: 1rem;
-  font-size: 1rem;
+  color: var(--cafe);
+  text-decoration: underline;
+  padding: 0;
 }
 
-.form button:hover { background: var(--cafe-escuro); }
+/* MENSAGEM */
+.mensagem { min-height: 1.4em; margin: 0.8rem 0; color: #2e7d32; font-weight: 600; }
+.mensagem.erro-msg { color: #b3261e; }
 
-.mensagem { min-height: 1.3em; margin: 0.8rem 0 0; color: #a33; }
-.mensagem.ok { color: #2e7d32; }
+/* TABELA */
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tabela[hidden], .vazio[hidden] { display: none; }
+
+.tabela th,
+.tabela td {
+  padding: 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--bege);
+  vertical-align: middle;
+}
+
+.tabela thead th { background: var(--bege); font-size: 0.9rem; }
+.tabela .num { text-align: right; white-space: nowrap; font-weight: 700; color: var(--cafe); }
+.tabela .col-nome strong { display: block; }
+.tabela .col-nome small { display: block; color: #6b6b6b; margin-top: 2px; overflow-wrap: anywhere; }
+.tabela .acoes { display: flex; gap: 0.4rem; justify-content: flex-end; }
+
+.status {
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.status.on { background: #dff3e1; color: #1b5e20; }
+.status.off { background: #eee; color: #5f5f5f; }
+
+.vazio {
+  background: #fff;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.rodape-lista { text-align: right; margin-top: 1rem; font-size: 0.9rem; }
+
+/* DIÁLOGOS */
+dialog {
+  border: none;
+  border-radius: 10px;
+  padding: 1.5rem;
+  width: min(440px, calc(100% - 2rem));
+  color: var(--texto);
+}
+
+dialog::backdrop { background: rgba(30, 18, 10, 0.55); }
+dialog h2 { margin-top: 0; }
+
+dialog label { display: block; font-weight: 600; margin: 0.8rem 0 0.3rem; }
+dialog label small { font-weight: 400; color: #6b6b6b; }
+
+dialog input[type="text"],
+dialog input[type="number"],
+dialog select,
+dialog textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #c9bba6;
+  border-radius: 6px;
+  font: inherit;
+}
+
+dialog [aria-invalid="true"] { border-color: #b3261e; }
+dialog .check { display: flex; gap: 0.5rem; align-items: center; font-weight: 500; }
+dialog .erro { display: block; color: #b3261e; font-size: 0.85rem; min-height: 1.1em; margin-top: 0.2rem; }
+.acoes-form { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.2rem; }
+
+/* CELULAR: cada linha vira um cartão */
+@media (max-width: 700px) {
+  .tabela thead { display: none; }
+  .tabela, .tabela tbody { display: block; background: none; }
+  .tabela tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 0.8rem;
+    background: #fff;
+    margin-bottom: 0.7rem;
+    padding: 0.8rem;
+    border-left: 5px solid var(--cafe);
+    border-radius: 6px;
+  }
+  .tabela td { border: none; padding: 0; }
+  .tabela .col-nome { grid-column: 1; }
+  .tabela td.num { grid-column: 2; grid-row: 1; align-self: start; }
+  .tabela td[data-label="Categoria"] { grid-column: 1 / -1; font-size: 0.85rem; color: #6b6b6b; }
+  .tabela td[data-label="Status"] { grid-column: 1; }
+  .tabela td:last-child { grid-column: 1 / -1; margin-top: 0.4rem; }
+  .tabela .acoes { justify-content: flex-start; }
+}

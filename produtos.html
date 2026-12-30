@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lista de Preços | Coffee Lovers</title>
-  <meta name="description" content="Confira os preços dos cafés da Coffee Lovers." />
+  <title>Produtos | Coffee Lovers</title>
+  <meta name="description" content="Gerencie os produtos da cafeteria: cadastre, edite, busque e exclua." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="base.css" />
   <link rel="stylesheet" href="produtos.css" />
@@ -14,34 +14,111 @@
     <a class="logo" href="index.html">Coffee Lovers</a>
     <ul>
       <li><a href="index.html#sobre">Sobre</a></li>
-      <li><a href="produtos.html" aria-current="page">Preços</a></li>
+      <li><a href="produtos.html" aria-current="page">Produtos</a></li>
       <li><a href="index.html#mapa">Localização</a></li>
       <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
   </nav>
 
   <header class="titulo">
-    <h1>Lista de Preços</h1>
-    <p>Do expresso ao mocha, tudo feito com grãos especiais.</p>
+    <h1>Produtos</h1>
+    <p>Cadastre e organize o cardápio da cafeteria.</p>
   </header>
 
   <main>
-    <ul id="precos">
-      <li><span><strong>Expresso</strong></span> <span class="valor">R$ 5,00</span></li>
-      <li><span><strong>Cappuccino</strong></span> <span class="valor">R$ 7,00</span></li>
-      <li><span><strong>Mocha</strong></span> <span class="valor">R$ 8,00</span></li>
-    </ul>
+    <section class="resumo" aria-label="Resumo do cardápio">
+      <div class="indicador"><strong id="total">0</strong><span>produtos</span></div>
+      <div class="indicador"><strong id="disponiveis">0</strong><span>disponíveis</span></div>
+      <div class="indicador"><strong id="indisponiveis">0</strong><span>indisponíveis</span></div>
+    </section>
 
-    <form class="form" id="form-produto" novalidate>
-      <h2>Adicionar produto</h2>
-      <label for="produto">Nome do produto</label>
-      <input type="text" id="produto" placeholder="Ex.: Latte" maxlength="40" autocomplete="off" />
-      <label for="preco">Preço (R$)</label>
-      <input type="number" id="preco" placeholder="Ex.: 9.50" min="0" step="0.01" inputmode="decimal" />
-      <button type="submit">Adicionar</button>
-      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
-    </form>
+    <section class="barra" aria-label="Busca e filtros">
+      <label class="busca">
+        <span class="sr-only">Buscar produto</span>
+        <input type="search" id="busca" placeholder="Buscar por nome ou descrição…" autocomplete="off" />
+      </label>
+      <label>
+        <span class="sr-only">Filtrar por categoria</span>
+        <select id="filtro-categoria"></select>
+      </label>
+      <label>
+        <span class="sr-only">Ordenar por</span>
+        <select id="ordenar">
+          <option value="nome">Nome (A–Z)</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="recentes">Mais recentes</option>
+        </select>
+      </label>
+      <button type="button" id="btn-novo" class="primario">+ Novo produto</button>
+    </section>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+    <table class="tabela" id="tabela">
+      <thead>
+        <tr>
+          <th scope="col">Produto</th>
+          <th scope="col">Categoria</th>
+          <th scope="col" class="num">Preço</th>
+          <th scope="col">Status</th>
+          <th scope="col"><span class="sr-only">Ações</span></th>
+        </tr>
+      </thead>
+      <tbody id="corpo"></tbody>
+    </table>
+    <p id="vazio" class="vazio" hidden></p>
+
+    <p class="rodape-lista">
+      <button type="button" id="btn-restaurar" class="link">Restaurar dados de exemplo</button>
+    </p>
   </main>
+
+  <!-- CRIAR / EDITAR -->
+  <dialog id="dlg-produto" aria-labelledby="dlg-titulo">
+    <form id="form-produto" novalidate>
+      <h2 id="dlg-titulo">Novo produto</h2>
+      <input type="hidden" id="produto-id" />
+
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" maxlength="60" autocomplete="off" />
+      <span class="erro" id="erro-nome"></span>
+
+      <label for="categoria">Categoria</label>
+      <select id="categoria"></select>
+      <span class="erro" id="erro-categoria"></span>
+
+      <label for="preco">Preço (R$)</label>
+      <input type="number" id="preco" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 9.50" />
+      <span class="erro" id="erro-preco"></span>
+
+      <label for="descricao">Descrição <small>(opcional)</small></label>
+      <textarea id="descricao" rows="3" maxlength="120"></textarea>
+      <span class="erro" id="erro-descricao"></span>
+
+      <label class="check">
+        <input type="checkbox" id="disponivel" checked />
+        Disponível para venda
+      </label>
+
+      <div class="acoes-form">
+        <button type="button" id="btn-cancelar" class="secundario">Cancelar</button>
+        <button type="submit" class="primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- CONFIRMAÇÃO -->
+  <dialog id="dlg-confirma" aria-labelledby="confirma-titulo">
+    <form method="dialog" id="form-confirma">
+      <h2 id="confirma-titulo"></h2>
+      <p id="confirma-texto"></p>
+      <div class="acoes-form">
+        <button type="button" id="confirma-nao" class="secundario">Cancelar</button>
+        <button type="button" id="confirma-sim" class="perigo">Excluir</button>
+      </div>
+    </form>
+  </dialog>
 
   <footer>
     <p>© 2025 Coffee Lovers</p>
@@ -50,6 +127,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="produtos.js"></script>
 </body>
 </html>
